@@ -183,6 +183,13 @@ function App() {
   };
 
   const closeMenu = () => setIsMenuOpen(false);
+  const handleNavClick = (event, sectionId) => {
+    event.preventDefault();
+    const section = document.getElementById(sectionId);
+    section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    closeMenu();
+  };
 
   return (
     <>
@@ -192,10 +199,10 @@ function App() {
             <i className="fas fa-bars" />
           </div>
           <ul className={isMenuOpen ? 'active' : ''}>
-            <li><a href="#home" onClick={closeMenu}>Home</a></li>
-            <li><a href="#about" onClick={closeMenu}>About</a></li>
-            <li><a href="#projects" onClick={closeMenu}>Projects</a></li>
-            <li><a href="#contact-me" onClick={closeMenu}>Contact</a></li>
+            <li><a href="#home" onClick={(event) => handleNavClick(event, 'home')}>Home</a></li>
+            <li><a href="#about" onClick={(event) => handleNavClick(event, 'about')}>About</a></li>
+            <li><a href="#projects" onClick={(event) => handleNavClick(event, 'projects')}>Projects</a></li>
+            <li><a href="#contact-me" onClick={(event) => handleNavClick(event, 'contact-me')}>Contact</a></li>
           </ul>
         </nav>
       </header>
