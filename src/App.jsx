@@ -173,7 +173,15 @@ function App() {
     event.preventDefault();
 
     try {
-      await emailjs.send('service_g943gyn', 'template_imyi1rs', formData);
+      const templateParams = {
+        ...formData,
+        from_name: formData.user_name,
+        from_email: formData.user_email,
+        reply_to: formData.user_email,
+        to_email: 'jazlanmuhd123@gmail.com',
+      };
+
+      await emailjs.send('service_g943gyn', 'template_imyi1rs', templateParams);
       window.alert('Message sent successfully!');
       setFormData({ user_name: '', user_email: '', message: '' });
     } catch (error) {
@@ -291,7 +299,7 @@ function App() {
             <div className="contact-details">
               <p>
                 <i className="fas fa-paper-plane" />
-                <a href="mailto:jazlanmuhd123@gmail.com" target="_blank" rel="noreferrer">
+                <a href="mailto:jazlanmuhd123@gmail.com?subject=Portfolio%20Contact">
                   jazlanmuhd123@gmail.com
                 </a>
               </p>
