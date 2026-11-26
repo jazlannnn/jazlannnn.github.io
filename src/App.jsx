@@ -1,5 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
+import {
+  BarsIcon,
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  InstagramIcon,
+  PaperPlaneIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from './Icons';
 
 const projects = [
   {
@@ -8,6 +18,11 @@ const projects = [
       'AI-powered mobile app using CNN to detect weedy rice for sustainable farming in Malaysia.',
     tags: ['Flutter', 'PyTorch', 'TensorFlow Lite', 'Firebase'],
     url: 'https://github.com/jazlannnn/Weedy_Rice_Classification',
+    images: [
+      '/img/projects/agrorice.png',
+      '/img/projects/agrorice2.png',
+      '/img/projects/agrorice3.png',
+    ],
   },
   {
     title: 'KRONEAKERS Online Footwear Store System',
@@ -15,6 +30,11 @@ const projects = [
       'Web-based e-commerce platform for footwear brand, featuring inventory management, customer tracking, and easy order processing.',
     tags: ['PHP', 'CSS', 'Oracle SQL Developer'],
     url: 'https://github.com/jazlannnn/Sneaker_E-Commerce',
+    images: [
+      '/img/projects/kroneakers.jpg',
+      '/img/projects/kroneakers-2.png',
+      '/img/projects/kroneakers-3.png',
+    ],
   },
   {
     title: 'Palace Kino Cinema System Application',
@@ -22,6 +42,11 @@ const projects = [
       'Desktop application for cinema booking and management, featuring movie scheduling, seat selection, and customer data tracking.',
     tags: ['VB.NET', 'WinForms', 'Microsoft SQL Server'],
     url: 'https://github.com/jazlannnn/Palace_Kino_Cinema_System',
+    images: [
+      '/img/projects/palace-kino.png',
+      '/img/projects/palace-kino-2.png',
+      '/img/projects/palace-kino-3.png',
+    ],
   },
   {
     title: 'TicTacToe Game Application',
@@ -29,6 +54,11 @@ const projects = [
       'Android app with 4x4 gameplay, user login, and leaderboard tracking.',
     tags: ['Android Studio', 'Java', 'XML', 'SQLite'],
     url: 'https://github.com/jazlannnn/TicTacToe',
+    images: [
+      '/img/projects/tictactoe.png',
+      '/img/projects/tictactoe-2.png',
+      '/img/projects/tictactoe-3.png',
+    ],
   },
   {
     title: 'CRIMELERT - Crime Alert Management System',
@@ -36,6 +66,11 @@ const projects = [
       'Web-based platform that enables users to report crimes and track investigation status.',
     tags: ['Java', 'JSP', 'Servlets', 'DAO', 'Bootstrap'],
     url: 'https://github.com/jazlannnn/Crime_Alert',
+    images: [
+      '/img/projects/crimelert.png',
+      '/img/projects/crimelert-2.png',
+      '/img/projects/crimelert-3.png',
+    ],
   },
   {
     title: 'KEERA Calculator Application',
@@ -43,6 +78,7 @@ const projects = [
       'Educational Java app designed to help primary students practice math operations aligned with Malaysia\'s KSSR syllabus.',
     tags: ['Java', 'Java Swing', 'NetBeans'],
     url: 'https://github.com/jazlannnn/KEERA_Calculator',
+    images: ['/img/projects/keera.png'],
   },
 ];
 
@@ -95,6 +131,80 @@ const tabContent = {
   ),
 };
 
+function ProjectThumb({ images, title }) {
+  const [index, setIndex] = useState(0);
+  const pausedRef = useRef(false);
+
+  useEffect(() => {
+    if (!images || images.length <= 1) return;
+    const id = setInterval(() => {
+      if (!pausedRef.current) {
+        setIndex((i) => (i + 1) % images.length);
+      }
+    }, 3500);
+    return () => clearInterval(id);
+  }, [images]);
+
+  if (!images || images.length === 0) return null;
+
+  const showPrev = (event) => {
+    event.stopPropagation();
+    setIndex((i) => (i - 1 + images.length) % images.length);
+  };
+
+  const showNext = (event) => {
+    event.stopPropagation();
+    setIndex((i) => (i + 1) % images.length);
+  };
+
+  return (
+    <div
+      className="project-thumb"
+      style={{ '--thumb-bg': `url(${images[index]})` }}
+      onMouseEnter={() => {
+        pausedRef.current = true;
+      }}
+      onMouseLeave={() => {
+        pausedRef.current = false;
+      }}
+    >
+      {images.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={`${title} screenshot ${i + 1}`}
+          loading="lazy"
+          className={i === index ? 'active' : ''}
+        />
+      ))}
+      {images.length > 1 && (
+        <>
+          <button type="button" className="thumb-nav thumb-prev" aria-label="Previous screenshot" onClick={showPrev}>
+            <ChevronLeftIcon />
+          </button>
+          <button type="button" className="thumb-nav thumb-next" aria-label="Next screenshot" onClick={showNext}>
+            <ChevronRightIcon />
+          </button>
+          <div className="thumb-dots">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`thumb-dot ${i === index ? 'active' : ''}`}
+                aria-label={`Show screenshot ${i + 1}`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setIndex(i);
+                }}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function App() {
   const [activeTab, setActiveTab] = useState('skills');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -104,7 +214,10 @@ function App() {
     user_name: '',
     user_email: '',
     message: '',
+    company: '', // honeypot: real users never fill this in
   });
+  const [isSending, setIsSending] = useState(false);
+  const [formStatus, setFormStatus] = useState(null); // { type: 'success' | 'error', message }
 
   useEffect(() => {
     emailjs.init({ publicKey: 'RRZHPIViQs_APh5Wi' });
@@ -172,9 +285,18 @@ function App() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (formData.company) return; // honeypot triggered, silently drop
+
+    setIsSending(true);
+    setFormStatus(null);
+
     try {
       const templateParams = {
-        ...formData,
+        user_name: formData.user_name,
+        user_email: formData.user_email,
+        message: formData.message,
+        name: formData.user_name,
+        email: formData.user_email,
         from_name: formData.user_name,
         from_email: formData.user_email,
         reply_to: formData.user_email,
@@ -182,11 +304,13 @@ function App() {
       };
 
       await emailjs.send('service_g943gyn', 'template_imyi1rs', templateParams);
-      window.alert('Message sent successfully!');
-      setFormData({ user_name: '', user_email: '', message: '' });
+      setFormStatus({ type: 'success', message: 'Message sent successfully! I’ll get back to you soon.' });
+      setFormData({ user_name: '', user_email: '', message: '', company: '' });
     } catch (error) {
-      window.alert('Failed to send message. Please try again.');
+      setFormStatus({ type: 'error', message: 'Failed to send message. Please try again.' });
       console.error(error);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -203,9 +327,15 @@ function App() {
     <>
       <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <nav className="container">
-          <div className="menu-toggle" onClick={() => setIsMenuOpen((prev) => !prev)}>
-            <i className="fas fa-bars" />
-          </div>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+          >
+            <BarsIcon />
+          </button>
           <ul className={isMenuOpen ? 'active' : ''}>
             <li><a href="#home" onClick={(event) => handleNavClick(event, 'home')}>Home</a></li>
             <li><a href="#about" onClick={(event) => handleNavClick(event, 'about')}>About</a></li>
@@ -227,7 +357,7 @@ function App() {
       <section id="about" className="about-modern section fade-in">
         <div className="container about-grid">
           <div className="about-photo">
-            <img src="/img/Lan.jpg" alt="Muhammad Jazlan" />
+            <img src="/img/Lan.jpg" alt="Muhammad Jazlan" width="320" height="500" />
           </div>
 
           <div className="about-content">
@@ -276,6 +406,7 @@ function App() {
           <div className="project-grid-modern">
             {projects.map((project) => (
               <div className="project-card-modern" key={project.title}>
+                <ProjectThumb images={project.images} title={project.title} />
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <div className="project-tags">
@@ -283,7 +414,7 @@ function App() {
                 </div>
                 <div className="project-links">
                   <a href={project.url} className="btn-outline" target="_blank" rel="noreferrer">
-                    <i className="fab fa-github" /> Preview on GitHub
+                    <GithubIcon /> Preview on GitHub
                   </a>
                 </div>
               </div>
@@ -298,19 +429,19 @@ function App() {
             <h2 className="section-title">Contact Me</h2>
             <div className="contact-details">
               <p>
-                <i className="fas fa-paper-plane" />
+                <PaperPlaneIcon />
                 <a href="mailto:jazlanmuhd123@gmail.com?subject=Portfolio%20Contact">
                   jazlanmuhd123@gmail.com
                 </a>
               </p>
               <p>
-                <i className="fab fa-github" />
+                <GithubIcon />
                 <a href="https://github.com/jazlannnn" target="_blank" rel="noreferrer">
                   github.com/jazlannnn
                 </a>
               </p>
               <p>
-                <i className="fab fa-linkedin" />
+                <LinkedinIcon />
                 <a
                   href="https://www.linkedin.com/in/muhammad-jazlan-6207aa264/"
                   target="_blank"
@@ -320,13 +451,13 @@ function App() {
                 </a>
               </p>
               <p>
-                <i className="fab fa-twitter" />
+                <TwitterIcon />
                 <a href="https://x.com/jazlannnn_" target="_blank" rel="noreferrer">
                   twitter.com/jazlannnn_
                 </a>
               </p>
               <p>
-                <i className="fab fa-instagram" />
+                <InstagramIcon />
                 <a href="https://www.instagram.com/jazlan19_/?hl=en" target="_blank" rel="noreferrer">
                   @jazlan19_
                 </a>
@@ -336,6 +467,16 @@ function App() {
 
           <div className="contact-form">
             <form id="contact-form" onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="company"
+                autoComplete="off"
+                tabIndex={-1}
+                value={formData.company}
+                onChange={handleInputChange}
+                className="hp-field"
+                aria-hidden="true"
+              />
               <input
                 type="text"
                 name="user_name"
@@ -360,7 +501,14 @@ function App() {
                 value={formData.message}
                 onChange={handleInputChange}
               />
-              <button type="submit" className="btn-submit">Submit</button>
+              <button type="submit" className="btn-submit" disabled={isSending}>
+                {isSending ? 'Sending…' : 'Submit'}
+              </button>
+              {formStatus && (
+                <p className={`form-status form-status-${formStatus.type}`} role="status">
+                  {formStatus.message}
+                </p>
+              )}
             </form>
           </div>
         </div>
