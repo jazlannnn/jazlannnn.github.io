@@ -15,8 +15,8 @@ const projects = [
   {
     title: 'AgroRiceLens - Weedy Rice Classification Mobile App',
     description:
-      'AI-powered mobile app using CNN to detect weedy rice for sustainable farming in Malaysia.',
-    tags: ['Flutter', 'PyTorch', 'TensorFlow Lite', 'Firebase'],
+      'AI-powered mobile app using CNN to detect weedy rice for sustainable farming in Malaysia. Built with YOLOv5 and TensorFlow Lite for real-time, on-device detection.',
+    tags: ['Flutter', 'YOLOv5', 'PyTorch', 'ONNX', 'TensorFlow Lite', 'Firebase'],
     url: 'https://github.com/jazlannnn/Weedy_Rice_Classification',
     images: [
       '/img/projects/agrorice.png',
@@ -27,8 +27,8 @@ const projects = [
   {
     title: 'KRONEAKERS Online Footwear Store System',
     description:
-      'Web-based e-commerce platform for footwear brand, featuring inventory management, customer tracking, and easy order processing.',
-    tags: ['PHP', 'CSS', 'Oracle SQL Developer'],
+      'Web-based e-commerce platform for a footwear brand, featuring catalog browsing, cart, checkout, and an admin dashboard for inventory and sales.',
+    tags: ['PHP', 'CSS', 'jQuery', 'Font Awesome', 'Oracle SQL Developer'],
     url: 'https://github.com/jazlannnn/Sneaker_E-Commerce',
     images: [
       '/img/projects/kroneakers.jpg',
@@ -39,8 +39,8 @@ const projects = [
   {
     title: 'Palace Kino Cinema System Application',
     description:
-      'Desktop application for cinema booking and management, featuring movie scheduling, seat selection, and customer data tracking.',
-    tags: ['VB.NET', 'WinForms', 'Microsoft SQL Server'],
+      'Desktop application for cinema booking and management, covering movie scheduling, seat selection, and category-based ticket pricing.',
+    tags: ['VB.NET', 'WinForms', 'ADO.NET', 'Microsoft SQL Server'],
     url: 'https://github.com/jazlannnn/Palace_Kino_Cinema_System',
     images: [
       '/img/projects/palace-kino.png',
@@ -51,8 +51,8 @@ const projects = [
   {
     title: 'TicTacToe Game Application',
     description:
-      'Android app with 4x4 gameplay, user login, and leaderboard tracking.',
-    tags: ['Android Studio', 'Java', 'XML', 'SQLite'],
+      'Android app for 4x4 TicTacToe with local player accounts via SQLite, plus a stats dashboard with charts and a win/draw/loss leaderboard.',
+    tags: ['Android Studio', 'Android SDK', 'Java', 'XML', 'SQLite'],
     url: 'https://github.com/jazlannnn/TicTacToe',
     images: [
       '/img/projects/tictactoe.png',
@@ -63,8 +63,8 @@ const projects = [
   {
     title: 'CRIMELERT - Crime Alert Management System',
     description:
-      'Web-based platform that enables users to report crimes and track investigation status.',
-    tags: ['Java', 'JSP', 'Servlets', 'DAO', 'Bootstrap'],
+      'Web-based platform that lets the public report crimes and track investigation status, with a separate admin portal for police.',
+    tags: ['Java', 'JSP', 'Servlets', 'JavaBeans', 'DAO', 'NetBeans', 'Bootstrap'],
     url: 'https://github.com/jazlannnn/Crime_Alert',
     images: [
       '/img/projects/crimelert.png',
@@ -75,7 +75,7 @@ const projects = [
   {
     title: 'KEERA Calculator Application',
     description:
-      'Educational Java app designed to help primary students practice math operations aligned with Malaysia\'s KSSR syllabus.',
+      'Educational Java Swing app that helps primary students practice math aligned with Malaysia\'s KSSR syllabus, with three difficulty levels.',
     tags: ['Java', 'Java Swing', 'NetBeans'],
     url: 'https://github.com/jazlannnn/KEERA_Calculator',
     images: ['/img/projects/keera.png'],
@@ -201,6 +201,52 @@ function ProjectThumb({ images, title }) {
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+function ProjectsGrid({ projects }) {
+  const cardRefs = useRef([]);
+  const [cardHeight, setCardHeight] = useState(null);
+
+  useEffect(() => {
+    const measure = () => {
+      cardRefs.current.forEach((el) => {
+        if (el) el.style.minHeight = '';
+      });
+      const heights = cardRefs.current.map((el) => el?.offsetHeight || 0);
+      setCardHeight(Math.max(...heights));
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [projects]);
+
+  return (
+    <div className="project-grid-modern">
+      {projects.map((project, index) => (
+        <div
+          className="project-card-modern"
+          key={project.title}
+          ref={(el) => {
+            cardRefs.current[index] = el;
+          }}
+          style={cardHeight ? { minHeight: cardHeight } : undefined}
+        >
+          <ProjectThumb images={project.images} title={project.title} />
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <div className="project-tags">
+            {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
+          <div className="project-links">
+            <a href={project.url} className="btn-outline" target="_blank" rel="noreferrer">
+              <GithubIcon /> Preview on GitHub
+            </a>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -337,24 +383,23 @@ function App() {
             <BarsIcon />
           </button>
           <ul className={isMenuOpen ? 'active' : ''}>
-            <li><a href="#home" onClick={(event) => handleNavClick(event, 'home')}>Home</a></li>
-            <li><a href="#about" onClick={(event) => handleNavClick(event, 'about')}>About</a></li>
-            <li><a href="#projects" onClick={(event) => handleNavClick(event, 'projects')}>Projects</a></li>
-            <li><a href="#contact-me" onClick={(event) => handleNavClick(event, 'contact-me')}>Contact</a></li>
+            <li><a href="#home" onClick={(event) => handleNavClick(event, 'home')}>01 : Home</a></li>
+            <li><a href="#about" onClick={(event) => handleNavClick(event, 'about')}>02 : About</a></li>
+            <li><a href="#projects" onClick={(event) => handleNavClick(event, 'projects')}>03 : Projects</a></li>
+            <li><a href="#contact-me" onClick={(event) => handleNavClick(event, 'contact-me')}>04 : Contact</a></li>
           </ul>
         </nav>
       </header>
 
       <section id="home" className="hero">
-        <div className="hero-content fade-in">
+        <div className="container hero-content fade-in">
           <h1 className="typewriter-line">
             Hello, I am <span id="typewriter-text">{typedText}</span>
           </h1>
-          <p className="hero-subtext">Code with purpose, design with passion.</p>
         </div>
       </section>
 
-      <section id="about" className="about-modern section fade-in">
+      <section id="about" className="about-modern fade-in">
         <div className="container about-grid">
           <div className="about-photo">
             <img src="/img/Lan.jpg" alt="Muhammad Jazlan" width="320" height="500" />
@@ -400,26 +445,10 @@ function App() {
         </div>
       </section>
 
-      <section id="projects" className="projects-section section fade-in">
+      <section id="projects" className="projects-section fade-in">
         <div className="container">
           <h2 className="section-title">Projects</h2>
-          <div className="project-grid-modern">
-            {projects.map((project) => (
-              <div className="project-card-modern" key={project.title}>
-                <ProjectThumb images={project.images} title={project.title} />
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="project-tags">
-                  {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                </div>
-                <div className="project-links">
-                  <a href={project.url} className="btn-outline" target="_blank" rel="noreferrer">
-                    <GithubIcon /> Preview on GitHub
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ProjectsGrid projects={projects} />
         </div>
       </section>
 
@@ -448,18 +477,6 @@ function App() {
                   rel="noreferrer"
                 >
                   linkedin.com/in/muhammad-jazlan
-                </a>
-              </p>
-              <p>
-                <TwitterIcon />
-                <a href="https://x.com/jazlannnn_" target="_blank" rel="noreferrer">
-                  twitter.com/jazlannnn_
-                </a>
-              </p>
-              <p>
-                <InstagramIcon />
-                <a href="https://www.instagram.com/jazlan19_/?hl=en" target="_blank" rel="noreferrer">
-                  @jazlan19_
                 </a>
               </p>
             </div>

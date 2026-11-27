@@ -1,22 +1,32 @@
+/* ===== Design Tokens ===== */
+:root {
+  --bg: #ffffff;
+  --surface-muted: #f4f4f5;
+  --text: #1a1a1a;
+  --heading: #34495e;
+  --muted: #6b7280;
+  --border: #e2e2e2;
+}
+
 /* ===== Reset & Base ===== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
   }
-  
+
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    font-family: 'Josefin Sans', sans-serif;
-    background-color: #0f0f0f;
-    color: #fff;
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
   }
-  
+
   /* ===== Global Container ===== */
   .container {
     width: 100%;
@@ -24,7 +34,7 @@
     margin-inline: auto;
     padding-inline: 2rem;
   }
-  
+
   /* ===== Navbar ===== */
   .navbar {
     position: fixed;
@@ -33,23 +43,23 @@
     width: 100%;
     background: transparent;  /* 👈 make it fully transparent */
     z-index: 1000;
-    padding: 1rem 0;  
+    padding: 1rem 0;
     transition: background 0.3s ease, top 0.3s ease;
   }
-  
+
   .navbar nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.2rem 0;
+    padding-block: 1.2rem;
   }
 
   .navbar.scrolled {
     top: 0; /* moves up and sticks when scrolling */
-    background: rgba(25, 25, 25, 0.7); /* transparent but visible when scrolling */
+    background: rgba(26, 26, 26, 0.75); /* dark overlay bar, readable over any section */
     backdrop-filter: blur(10px);
   }
-  
+
   .logo {
     font-weight: 700;
     font-size: 1.4rem;
@@ -57,27 +67,28 @@
     text-decoration: none;
   }
   .logo span {
-    color: #00bcd4;
+    color: #9fb3c8;
   }
-  
+
   nav ul {
     display: flex;
     gap: 2rem;
     list-style: none;
   }
-  
+
   nav ul li a {
     color: #fff;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 1.3rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
     transition: color 0.3s ease;
   }
   nav ul li a:hover,
   nav ul li a.active {
-    color: #00bcd4;
+    color: #9fb3c8;
   }
-  
+
   /* ===== Mobile Nav ===== */
   .menu-toggle {
     display: none;
@@ -88,45 +99,50 @@
     font-size: 24px;
     cursor: pointer;
   }
-  
+
   /* ===== Hero Section ===== */
   .hero {
     min-height: 100dvh;
     display: flex;
     align-items: center;
-    justify-content: center; /* 👈 centers text horizontally */
-    background: url(/img/background.jpg) center/cover no-repeat;
+    justify-content: flex-start;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.15) 100%),
+      url(/img/background.jpg) center/cover no-repeat;
     padding-top: 6rem;
   }
-  
+
   .hero-content {
-    text-align: center;
+    text-align: left;
     width: 100%;
-    max-width: none; /* remove container limit */
   }
-  
+
   .hero h1 {
     font-size: clamp(2rem, 5vw, 3.8rem); /* 👈 smoother across iPad width */
     font-weight: 700;
     line-height: 1.2;
-    text-align: center;
+    text-align: left;
+    color: #fff;
+  }
+
+  .hero-subtext {
+    color: rgba(255, 255, 255, 0.8);
   }
 
   section {
     scroll-margin-top: 100px;
   }
-  
-  
+
+
   /* ===== About Section ===== */
   .about-modern {
-    background: #0f0f0f;
-    padding: 6rem 0 3rem 0; /* top 6rem, bottom 3rem */
-    color: #fff;
+    background: var(--bg);
+    padding: 6rem 0 3rem 0; /* generous top gap after the full-bleed hero photo */
+    color: var(--text);
   }
 
     /* Highlight strong text in About section */
   .about-modern strong {
-    color: #00bcd4;
+    color: var(--heading);
     font-weight: 700;
   }
 
@@ -149,9 +165,8 @@
     width: 320px;
     height: 500px;
     object-fit: cover;
-    border-radius: 16px;
-    box-shadow: 0 0 40px rgba(0, 188, 212, 0.15);
-    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    border: 1px solid var(--border);
   }
 
   .about-modern .container {
@@ -160,12 +175,12 @@
     align-items: flex-start;
     gap: 10rem;
   }
-  
+
   .about-photo {
     flex: 0 0 300px;
     justify-content: flex-start;
   }
-  
+
   .about-content {
     flex: 1;
     text-align: left;
@@ -175,12 +190,12 @@
   .about-content .section-title {
     text-align: left;
     margin-bottom: 1.5rem;
-    color: #fff;
+    color: var(--text);
   }
-  
+
 
   .about-desc {
-    color: #bbb;
+    color: var(--muted);
     line-height: 1.7;
     margin: 1rem 0 2rem;
     text-align: justify;
@@ -190,16 +205,17 @@
   .tab-buttons {
     display: flex;
     gap: 2rem;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid var(--border);
     margin-bottom: 1rem;
   }
 
   .tab-btn {
     background: none;
     border: none;
-    color: #bbb;
+    color: var(--muted);
     font-weight: 600;
     font-size: 1rem;
+    font-family: inherit;
     cursor: pointer;
     position: relative;
     padding-bottom: 0.5rem;
@@ -207,11 +223,11 @@
   }
 
   .tab-btn:hover {
-    color: #fff;
+    color: var(--text);
   }
 
   .tab-btn.active {
-    color: #ccc;
+    color: var(--heading);
   }
 
   .tab-btn.active::after {
@@ -221,8 +237,7 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background: #00bcd4;
-    border-radius: 4px;
+    background: var(--heading);
   }
 
   /* Tab Content */
@@ -244,7 +259,7 @@
   }
 
   .tab-content li {
-    color: #ccc;
+    color: var(--muted);
     margin-bottom: 1rem;
     font-size: 1rem;
     line-height: 1.5;
@@ -262,34 +277,30 @@
   }
 
   /* ===== Generic Section Style ===== */
-  .section {
-    padding-block: clamp(4rem, 8vw, 8rem);
-  }
-
   .section-title {
     text-align: center;
     font-size: clamp(2rem, 5vw, 3rem);
     margin-bottom: 3rem;
-    color: #fff;
+    color: var(--text);
     font-weight: 700;
   }
 
   /* ===== Modern Project Section ===== */
   .projects-section {
-    background: #0f0f0f;
-    padding: 3rem 0 2rem 0; /* top 3rem, bottom 6rem */
-    color: #fff;
+    background: var(--bg);
+    padding: 3rem 0; /* matches the 3rem+3rem gap used between every section */
+    color: var(--text);
     text-align: center;
   }
 
   .projects-section .section-title {
     text-align: left;
     margin-bottom: 3rem;
-    color: #fff;
+    color: var(--text);
   }
 
   .section-subtitle {
-    color: #bbb;
+    color: var(--muted);
     margin-top: -1rem;
     margin-bottom: 3rem;
     font-size: 1rem;
@@ -306,13 +317,14 @@
 
   /* Card Style */
   .project-card-modern {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
     padding: 2rem;
     text-align: left;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 0 transparent;
+    transition: border-color 0.3s ease, transform 0.3s ease;
     overflow: hidden;
   }
 
@@ -378,8 +390,8 @@
   }
 
   .thumb-nav:hover {
-    background: #00bcd4;
-    color: #0f0f0f;
+    background: #34495e;
+    color: #fff;
   }
 
   .thumb-prev {
@@ -418,26 +430,25 @@
   }
 
   .thumb-dot.active {
-    background: #00bcd4;
+    background: #fff;
     transform: scale(1.3);
   }
 
   .project-card-modern:hover {
-    border-color: #00bcd4;
-    box-shadow: 0 0 25px rgba(0, 188, 212, 0.15);
-    transform: translateY(-6px);
+    border-color: var(--heading);
+    transform: translateY(-4px);
   }
 
   /* Typography */
   .project-card-modern h3 {
-    color: #fff;
+    color: var(--text);
     font-weight: 700;
     font-size: 1.4rem;
     margin-bottom: 0.8rem;
   }
 
   .project-card-modern p {
-    color: #bbb;
+    color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 1rem;
@@ -453,12 +464,12 @@
   }
 
   .project-tags span {
-    background: rgba(0, 188, 212, 0.1);
-    color: #00bcd4;
+    background: var(--surface-muted);
+    color: var(--heading);
     font-size: 0.85rem;
     padding: 0.3rem 0.75rem;
-    border-radius: 20px;
-    border: 1px solid rgba(0, 188, 212, 0.3);
+    border-radius: 4px;
+    border: 1px solid var(--border);
   }
 
   /* Buttons */
@@ -466,35 +477,37 @@
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 1.5rem;
   }
 
   .btn-outline {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    color: #00bcd4;
-    border: 1px solid #00bcd4;
+    color: var(--heading);
+    border: 1px solid var(--heading);
     padding: 0.6rem 1.2rem;
-    border-radius: 8px;
+    border-radius: 4px;
     font-weight: 600;
+    font-family: inherit;
     text-decoration: none;
     transition: all 0.3s ease;
   }
 
   .btn-outline:hover {
-    background: #00bcd4;
-    color: #0f0f0f;
-    transform: translateY(-2px);
+    background: var(--heading);
+    color: #fff;
   }
 
   /* ===== Contact Section Modern ===== */
   .contact-section {
-    background: #0f0f0f;
-    padding-block: 6rem;
+    background: var(--bg);
+    padding: 3rem 0 6rem 0; /* 3rem matches the gap above; extra 6rem breathing room before the footer */
   }
 
   .contact-section .section-title {
-    color: #fff;
+    color: var(--text);
     text-align: left;
   }
 
@@ -513,14 +526,13 @@
 
   /* Clickable contact links */
   .contact-details a {
-    color: #ccc;
+    color: var(--muted);
     text-decoration: none;
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+    transition: color 0.3s ease;
   }
 
   .contact-details a:hover {
-    color: #00bcd4;
-    text-shadow: 0 0 8px rgba(0, 188, 212, 0.6);
+    color: var(--heading);
   }
 
   .contact-details p {
@@ -533,7 +545,7 @@
 
   .contact-details i,
   .contact-details svg {
-    color: #00bcd4;
+    color: var(--heading);
     font-size: 1.1rem;
     width: 1.3rem;
     height: 1.3rem;
@@ -549,13 +561,13 @@
   }
 
   .contact-social a {
-    color: #fff;
+    color: var(--text);
     font-size: 1.3rem;
     transition: color 0.3s, transform 0.3s;
   }
 
   .contact-social a:hover {
-    color: #00bcd4;
+    color: var(--heading);
     transform: scale(1.2);
   }
 
@@ -573,20 +585,21 @@
 
   .contact-form input,
   .contact-form textarea {
-    background: #1b1b1b;
-    border: none;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
     outline: none;
     padding: 1rem;
-    color: #fff;
-    border-radius: 6px;
+    color: var(--text);
+    font-family: inherit;
+    border-radius: 4px;
     font-size: 1rem;
     transition: border 0.3s ease, background 0.3s ease;
   }
 
   .contact-form input:focus,
   .contact-form textarea:focus {
-    border: 1px solid #00bcd4;
-    background: #111;
+    border: 1px solid var(--heading);
+    background: var(--bg);
   }
 
   /* Honeypot field: hidden from real users, left visible to simple bots */
@@ -610,27 +623,28 @@
   }
 
   .form-status-success {
-    color: #4ade80;
+    color: #2e7d32;
   }
 
   .form-status-error {
-    color: #f87171;
+    color: #c62828;
   }
 
   /* Submit Button */
   .btn-submit {
-    background: #00bcd4;
-    color: #111;
+    background: var(--heading);
+    color: #fff;
     border: none;
     font-weight: 600;
+    font-family: inherit;
     padding: 0.9rem 1.5rem;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
     transition: background 0.3s, transform 0.3s;
   }
 
   .btn-submit:hover {
-    background: #02d7f0;
+    background: #2c3e50;
     transform: translateY(-2px);
   }
 
@@ -641,7 +655,7 @@
   }
 
   .social-links h4 {
-    color: #fff;
+    color: var(--text);
     margin-bottom: 1rem;      /* 👈 adds gap between "Connect with me" and icons */
     font-size: 1.2rem;
     letter-spacing: 1px;
@@ -658,31 +672,31 @@
 
   /* Each icon */
   .social a {
-    color: #fff;
+    color: var(--text);
     font-size: 1.8rem;
     transition: transform 0.3s ease, color 0.3s ease;
   }
 
   .social a:hover {
-    color: #00bcd4;           /* your accent color */
+    color: var(--heading);
     transform: scale(1.2);
   }
 
-  
+
   /* ===== Footer ===== */
   footer {
     text-align: center;
     padding: 2rem 0;
-    color: #888;
+    color: var(--muted);
   }
-  
+
   /* ===== Animation ===== */
   .fade-in {
     opacity: 0;
     transform: translateY(40px);
     transition: opacity 1s ease, transform 1s ease;
   }
-  
+
   .fade-in.show {
     opacity: 1;
     transform: translateY(0);
@@ -690,16 +704,16 @@
 
    /* Animated text */
    #typewriter-text {
-    color: #00bcd4;
+    color: #d7e3ee;
   }
-  
+
   /* Cursor blink animation */
   @keyframes blink {
     50% {
       border-color: transparent;
     }
   }
-  
+
  /* ===== Media Queries ===== */
 
  /* ===== Mini Devices (Galaxy Fold, S8, SE in zoomed mode) ===== */
@@ -803,9 +817,10 @@
     position: fixed;
     top: 0;
     left: -100%;              /* hidden by default */
-    width: 75%;               /* sidebar width */
+    width: 60%;               /* sidebar width */
+    max-width: 280px;         /* keep it tidy on larger phones */
     height: 100vh;            /* full height */
-    background: #111;         /* panel color */
+    background: #1a1a1a;      /* panel color */
     padding: 6rem 2rem;       /* spacing for items */
     gap: 1.8rem;
     z-index: 1000;
@@ -827,7 +842,7 @@
   }
 
   nav ul li a:hover {
-    color: #00bcd4; /* accent color */
+    color: #9fb3c8;
   }
 
   nav ul li {
@@ -872,11 +887,11 @@
     padding: 3rem 1rem 2rem; /* optional: keep nice vertical spacing */
     text-align: center;
   }
-  
+
   .about-photo {
     margin: 0 auto 1rem;
   }
-  
+
   .about-content {
     text-align: center;
     padding-inline: 1rem;
@@ -898,16 +913,16 @@
   .project-card-modern p {
     text-align: center; /* center paragraphs on mobile */
   }
-  
-  
+
+
   .project-tags {
     justify-content: center; /* center the tags row */
   }
-  
+
   .project-links {
     justify-content: center; /* center the buttons like "Preview on GitHub" */
   }
-  
+
 
   .section-title,
   .section-subtitle {
@@ -953,11 +968,11 @@
     justify-content: flex-start; /* align items toward left */
     gap: 2rem; /* keep even spacing between links */
   }
-  
-  .navbar nav ul {
-    margin-left: 0.5rem; /* small left nudge for better balance */
+
+  .hero-content {
+    padding-inline: 1.5rem; /* match navbar's padding at this breakpoint */
   }
-  
+
 
   /* 🔹 Navbar stays normal — no menu toggle */
   .navbar nav ul {
@@ -993,7 +1008,6 @@
   .about-photo img {
     width: 400px;
     height: auto;
-    border-radius: 14px;
     margin: 0 auto; /* Centers horizontally */
 
   }
@@ -1094,7 +1108,7 @@
   }
 
 }
-  
+
 /* ==========================================================
    💻 DESKTOP TRANSITION — from 901px and up
    ========================================================== */
@@ -1136,7 +1150,7 @@
     margin-inline: auto;             /* center overall container */
     text-align: left;
   }
-  
+
 
   .about-photo {
     flex: 0 0 320px;
@@ -1178,7 +1192,7 @@
       padding-block: 8rem;       /* ⬆️ more vertical room */
       padding-inline: 3rem;      /* ⬅️➡️ extra horizontal space */
     }
-  
+
     .contact-grid {
       flex-direction: row;
       align-items: flex-start;
@@ -1186,43 +1200,43 @@
       gap: 6rem;                 /* ⬆️ more gap between columns */
       text-align: left;
     }
-  
+
     .contact-info-left {
       text-align: left;
       margin: 0;
       padding-right: 2rem;       /* 👈 add inner space */
     }
-  
+
     .contact-details p {
       justify-content: flex-start;
       margin-bottom: 1.2rem;     /* ⬆️ bigger line gap */
     }
-  
+
     .contact-form {
       width: 50%;
       padding-left: 2rem;        /* 👈 separates form from text */
     }
-  
+
     .contact-form form {
       gap: 1.5rem;               /* ⬆️ comfortable spacing between inputs */
     }
-  
+
     .contact-form input,
     .contact-form textarea {
       padding: 1.2rem;
       border-radius: 8px;
     }
-  
+
     .btn-submit {
       padding: 1rem 1.8rem;
       border-radius: 8px;
     }
-  
+
     .social {
       justify-content: flex-start;
       margin-top: 2rem;          /* ⬆️ space between icons and text */
     }
-  
+
 }
 
 
