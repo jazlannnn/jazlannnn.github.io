@@ -14,6 +14,7 @@ import {
 const projects = [
   {
     title: 'AgroRiceLens - Weedy Rice Classification Mobile App',
+    featured: true,
     description:
       'AI-powered mobile app using CNN to detect weedy rice for sustainable farming in Malaysia. Built with YOLOv5 and TensorFlow Lite for real-time, on-device detection.',
     tags: ['Flutter', 'YOLOv5', 'PyTorch', 'ONNX', 'TensorFlow Lite', 'Firebase'],
@@ -96,6 +97,10 @@ const tabContent = {
       <li>
         <strong>Mobile App Development</strong> <br />
         Flutter, Firebase, Dart, TensorFlow Lite, Android Studio
+      </li>
+      <li>
+        <strong>Desktop Application Development</strong> <br />
+        VB.NET, WinForms, ADO.NET, Java Swing, NetBeans, Microsoft SQL Server
       </li>
     </ul>
   ),
@@ -207,18 +212,22 @@ function ProjectThumb({ images, title }) {
 
 function ProjectsGrid({ projects }) {
   const cardRefs = useRef([]);
-  const [cardHeight, setCardHeight] = useState(null);
 
   useEffect(() => {
     const measure = () => {
-      cardRefs.current.forEach((el) => {
+      const regularRefs = cardRefs.current.filter((_, i) => !projects[i].featured);
+      regularRefs.forEach((el) => {
         if (el) el.style.minHeight = '';
       });
-      const heights = cardRefs.current.map((el) => el?.offsetHeight || 0);
-      setCardHeight(Math.max(...heights));
+      const heights = regularRefs.map((el) => el?.offsetHeight || 0);
+      const max = Math.max(...heights);
+      regularRefs.forEach((el) => {
+        if (el) el.style.minHeight = `${max}px`;
+      });
     };
 
     measure();
+    document.fonts?.ready.then(measure);
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, [projects]);
@@ -227,23 +236,26 @@ function ProjectsGrid({ projects }) {
     <div className="project-grid-modern">
       {projects.map((project, index) => (
         <div
-          className="project-card-modern"
+          className={`project-card-wrap ${project.featured ? 'project-card-wrap--featured' : ''}`}
           key={project.title}
-          ref={(el) => {
-            cardRefs.current[index] = el;
-          }}
-          style={cardHeight ? { minHeight: cardHeight } : undefined}
         >
-          <ProjectThumb images={project.images} title={project.title} />
-          <h3>{project.title}</h3>
-          <p>{project.description}</p>
-          <div className="project-tags">
-            {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-          </div>
-          <div className="project-links">
-            <a href={project.url} className="btn-outline" target="_blank" rel="noreferrer">
-              <GithubIcon /> Preview on GitHub
-            </a>
+          <div
+            className={`project-card-modern ${project.featured ? 'project-card-modern--featured' : ''}`}
+            ref={(el) => {
+              cardRefs.current[index] = el;
+            }}
+          >
+            <ProjectThumb images={project.images} title={project.title} />
+            <h3>{project.title}</h3>
+            <div className="project-tags">
+              {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+            <p>{project.description}</p>
+            <div className="project-links">
+              <a href={project.url} className="btn-outline" target="_blank" rel="noreferrer">
+                <GithubIcon /> Preview on GitHub
+              </a>
+            </div>
           </div>
         </div>
       ))}
@@ -295,7 +307,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const texts = ['Muhammad Jazlan', 'a Software Engineer', 'a Mobile & Web Developer'];
+    const texts = ['Muhammad Jazlan', 'a Software Engineer', 'a Mobile & Web Developer', 'a Desktop & AI Enthusiast'];
     let textIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -402,7 +414,9 @@ function App() {
       <section id="about" className="about-modern fade-in">
         <div className="container about-grid">
           <div className="about-photo">
-            <img src="/img/Lan.jpg" alt="Muhammad Jazlan" width="320" height="500" />
+            <div className="about-photo-frame">
+              <img src="/img/Lan.jpg" alt="Muhammad Jazlan" width="320" height="500" />
+            </div>
           </div>
 
           <div className="about-content">
@@ -458,18 +472,21 @@ function App() {
             <h2 className="section-title">Contact Me</h2>
             <div className="contact-details">
               <p>
+                <span className="contact-index">01</span>
                 <PaperPlaneIcon />
                 <a href="mailto:jazlanmuhd123@gmail.com?subject=Portfolio%20Contact">
                   jazlanmuhd123@gmail.com
                 </a>
               </p>
               <p>
+                <span className="contact-index">02</span>
                 <GithubIcon />
                 <a href="https://github.com/jazlannnn" target="_blank" rel="noreferrer">
                   github.com/jazlannnn
                 </a>
               </p>
               <p>
+                <span className="contact-index">03</span>
                 <LinkedinIcon />
                 <a
                   href="https://www.linkedin.com/in/muhammad-jazlan-6207aa264/"
