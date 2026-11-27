@@ -236,7 +236,7 @@ function App() {
           if (entry.isIntersecting) entry.target.classList.add('show');
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' }
     );
 
     const elements = document.querySelectorAll('.fade-in');
