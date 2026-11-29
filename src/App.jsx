@@ -307,7 +307,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const texts = ['Muhammad Jazlan', 'a Software Engineer', 'a Mobile & Web Developer', 'a Desktop & AI Enthusiast'];
+    const texts = ['Muhammad Jazlan', 'a Software Engineer', 'a Mobile & Web Developer'];
     let textIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
